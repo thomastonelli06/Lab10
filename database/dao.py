@@ -32,3 +32,22 @@ class DAO:
         return result
 
 
+    @staticmethod
+    def get_filiali():
+        result = []
+        cnx = DBConnect.get_connection()
+        if cnx is None:
+            return None
+
+        query = """
+                SELECT id FROM filiale;
+                """
+        cursor = cnx.cursor()
+        cursor.execute(query)
+        for row in cursor:
+            result.append(row[0])
+        cnx.close()
+
+        return result
+
+

@@ -15,9 +15,15 @@ class Model:
 
         # TODO
         self.G.clear()
+        self._nodes = DAO.get_filiali()
+        if self._nodes is None:
+            return
+
+        self.G.add_nodes_from(self._nodes)
         lista_collegamenti = DAO.get_collegamenti(threshold)
 
         for id1,id2,media in lista_collegamenti:
+
             self.G.add_edge(id1, id2, weight=media)
 
 
@@ -31,6 +37,8 @@ class Model:
         :return: numero di edges del grafo
         """
         # TODO
+        return self.G.number_of_edges()
+
 
     def get_num_nodes(self):
         """
@@ -39,9 +47,12 @@ class Model:
         """
         # TODO
 
+        return self.G.number_of_nodes()
+
     def get_all_edges(self):
         """
         Restituisce tutti i Collegamenti (gli edges) con i corrispondenti pesi
         :return: gli edges del grafo con gli attributi (il weight)
         """
         # TODO
+        return self.G.edges(data = True)
