@@ -12,7 +12,18 @@ class Model:
         Costruisce il grafo (self.G) inserendo tutte le Filiali (i nodi) presenti e filtrando i Collegamenti con
         importo medio per bonifico >= threshold (euro)
         """
+
         # TODO
+        self.G.clear()
+        lista_collegamenti = DAO.get_collegamenti(threshold)
+
+        for id1,id2,media in lista_collegamenti:
+            self.G.add_edge(id1, id2, weight=media)
+
+
+
+
+
 
     def get_num_edges(self):
         """

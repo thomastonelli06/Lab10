@@ -17,3 +17,5 @@ class Controller:
         * Lista di Collegamenti che superano l'importo indicato come soglia
         """
         # TODO
+        Model.costruisci_grafo()
+
