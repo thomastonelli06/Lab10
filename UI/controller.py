@@ -23,7 +23,8 @@ class Controller:
         try:
             soglia = float(self._view.importo_medio_minimo.value)
         except ValueError:
-            return alert
+            self._view.show_alert("Inserisci una soglia numerica.")
+            return
 
 
         grafo = self._model.costruisci_grafo(soglia)
@@ -40,6 +41,6 @@ class Controller:
         lista.append(ft.Text(f"numero filiali {numero_filiali}"))
         lista.append(ft.Text(f"numero di collegamenti {numero_collegamenti}"))
         for id1, id2, importo in self._model.get_all_edges():
-            lista.controls.append(ft.Text(f"{id1} - {id2}: {importo["weight"]:.2f} €"))
+            lista.append(ft.Text(f"{id1} - {id2}: {importo["weight"]:.2f} €"))
 
-            self._view.update()
+        self._view.update()
