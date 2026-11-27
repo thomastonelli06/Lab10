@@ -20,17 +20,26 @@ class Controller:
         * Lista di Collegamenti che superano l'importo indicato come soglia
         """
         # TODO
-        soglia = float(self._view.importo_medio_minimo.value)
-        numero_filiali = self._model.get_num_nodes()
-        numero_collegamenti = self._model.get_num_edges()
-        if soglia is None:
+        try:
+            soglia = float(self._view.importo_medio_minimo.value)
+        except ValueError:
             return alert
 
+
         grafo = self._model.costruisci_grafo(soglia)
-        self._view.lista_visualizzazione.clear()
-        self._view.lista_visualizzazione.append(ft.Text(f"numero filiali {numero_filiali}"))
-        self._view.lista_visualizzazione.append(ft.Text(f"numero di collegamenti {numero_collegamenti}"))
-        for id1, id2, importo in grafo.items():
-            self._view.lista_visualizzazione.controls.append(ft.Text(f"{id1} - {id2}: {importo:.2f} €"))
+        numero_filiali = self._model.get_num_nodes()
+        numero_collegamenti = self._model.get_num_edges()
+
+
+
+
+        lista = self._view.lista_visualizzazione.controls
+        lista.clear()
+
+
+        lista.append(ft.Text(f"numero filiali {numero_filiali}"))
+        lista.append(ft.Text(f"numero di collegamenti {numero_collegamenti}"))
+        for id1, id2, importo in self._model.get_all_edges():
+            lista.controls.append(ft.Text(f"{id1} - {id2}: {importo["weight"]:.2f} €"))
 
             self._view.update()
